@@ -256,7 +256,7 @@ export function initCliInput() {
       } else if (mainCmd === 'experience' || mainCmd === 'cv' || mainCmd === 'resume') {
         responseRow.innerHTML =
           document.documentElement.lang === 'id'
-            ? `LOG PENGALAMAN:<br>- Jan 2026 - Sekarang: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: Siswa Bootcamp Machine Learning @ Dicoding Indonesia<br>- Des 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Peserta Mobile Cohort @ Bangkit Academy`
+            ? `LOG PENGALAMAN:<br>- Jan 2026 - Agu 2026: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: Siswa Bootcamp Machine Learning @ Dicoding Indonesia<br>- Des 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Peserta Mobile Cohort @ Bangkit Academy`
             : `EXPERIENCE LOG:<br>- Jan 2026 - Aug 2026: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: ML Cohort @ Dicoding Indonesia<br>- Dec 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Mobile Cohort @ Bangkit Academy`;
       } else if (mainCmd === 'matrix') {
         runMatrixEffect();

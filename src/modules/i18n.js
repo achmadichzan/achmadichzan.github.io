@@ -145,7 +145,7 @@ export const TRANSLATIONS = {
     'exp.thDesignation': 'Posisi',
     'exp.thNode': 'Institusi',
     'exp.thStack': 'Tech stack utama',
-    'exp.row1Time': 'Jan 2026 - Sekarang',
+    'exp.row1Time': 'Jan 2026 - Agu 2026',
     'exp.row1Desig': 'Full Stack Developer',
     'exp.row2Time': 'Jul 2025 - Nov 2025',
     'exp.row2Desig': 'Siswa Bootcamp Machine Learning',
