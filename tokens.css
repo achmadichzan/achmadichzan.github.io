@@ -1,0 +1,87 @@
+@property --color-paper { syntax: "<color>"; inherits: true; initial-value: oklch(95.8% 0.007 90); }
+@property --color-paper-2 { syntax: "<color>"; inherits: true; initial-value: oklch(98.2% 0.005 85); }
+@property --color-paper-3 { syntax: "<color>"; inherits: true; initial-value: oklch(93.1% 0.008 95); }
+@property --color-ink { syntax: "<color>"; inherits: true; initial-value: oklch(17.5% 0.008 286); }
+@property --color-ink-2 { syntax: "<color>"; inherits: true; initial-value: oklch(33% 0.012 282); }
+@property --color-ink-strong { syntax: "<color>"; inherits: true; initial-value: oklch(11.5% 0.007 286); }
+@property --color-muted { syntax: "<color>"; inherits: true; initial-value: oklab(0.44122 0.00145536 -0.00269546); }
+@property --color-rule { syntax: "<color>"; inherits: true; initial-value: oklab(0.83272 0.000352816 0.00464958); }
+@property --color-rule-2 { syntax: "<color>"; inherits: true; initial-value: oklab(0.67612 0.000793835 0.00171157); }
+@property --color-accent { syntax: "<color>"; inherits: true; initial-value: oklch(62.3% 0.204 259); }
+@property --color-accent-ink { syntax: "<color>"; inherits: true; initial-value: oklch(23.5% 0.10 260); }
+@property --color-focus { syntax: "<color>"; inherits: true; initial-value: oklch(23.5% 0.10 260); }
+@property --color-focus-on-dark { syntax: "<color>"; inherits: true; initial-value: oklch(73.6% 0.137 259); }
+@property --color-flip { syntax: "<color>"; inherits: true; initial-value: oklch(17.5% 0.008 286); }
+@property --color-flip-label { syntax: "<color>"; inherits: true; initial-value: oklch(95.8% 0.004 91); }
+@property --color-error { syntax: "<color>"; inherits: true; initial-value: oklch(50.1% 0.178 29); }
+@property --color-success { syntax: "<color>"; inherits: true; initial-value: oklch(49% 0.13 152); }
+@property --color-console { syntax: "<color>"; inherits: true; initial-value: oklch(17.5% 0.008 286); }
+@property --color-cli-fg { syntax: "<color>"; inherits: true; initial-value: oklch(95.8% 0.004 91); }
+@property --color-cli-muted { syntax: "<color>"; inherits: true; initial-value: oklch(68% 0.01 285); }
+@property --color-cli-ok { syntax: "<color>"; inherits: true; initial-value: oklch(73.6% 0.137 259); }
+@property --color-cli-error { syntax: "<color>"; inherits: true; initial-value: oklch(69.7% 0.193 27); }
+@property --proj-silsilahku { syntax: "<color>"; inherits: true; initial-value: oklch(49.6% 0.177 260); }
+@property --proj-edureflect { syntax: "<color>"; inherits: true; initial-value: oklch(51% 0.216 289); }
+@property --proj-rangkum { syntax: "<color>"; inherits: true; initial-value: oklch(50.9% 0.188 355); }
+@property --proj-applocker { syntax: "<color>"; inherits: true; initial-value: oklch(49.3% 0.198 22); }
+@property --proj-unalzheimer { syntax: "<color>"; inherits: true; initial-value: oklch(47% 0.078 212); }
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-mid: 300ms; --dur-long: 420ms; --dur-slow: 500ms; --dur-theme: 400ms;
+
+  --color-paper: oklch(95.8% 0.007 90); --color-paper-2: oklch(98.2% 0.005 85); --color-paper-3: oklch(93.1% 0.008 95);
+  --color-ink: oklch(17.5% 0.008 286); --color-ink-2: oklch(33% 0.012 282); --color-ink-strong: oklch(11.5% 0.007 286);
+  --color-muted: color-mix(in oklab, var(--color-ink) 66%, var(--color-paper));
+  --color-rule: color-mix(in oklab, var(--color-ink) 16%, var(--color-paper)); --color-rule-2: color-mix(in oklab, var(--color-ink) 36%, var(--color-paper));
+  --color-accent: oklch(62.3% 0.204 259); --color-accent-ink: oklch(23.5% 0.10 260); --color-focus: oklch(23.5% 0.10 260); --color-focus-on-dark: oklch(73.6% 0.137 259);
+  --color-flip: oklch(17.5% 0.008 286); --color-flip-label: oklch(95.8% 0.004 91);
+  --color-error: oklch(50.1% 0.178 29); --color-success: oklch(49% 0.13 152);
+  --color-console: oklch(17.5% 0.008 286); --color-cli-fg: oklch(95.8% 0.004 91); --color-cli-muted: oklch(68% 0.01 285); --color-cli-ok: oklch(73.6% 0.137 259); --color-cli-error: oklch(69.7% 0.193 27);
+  --proj-silsilahku: oklch(49.6% 0.177 260); --proj-edureflect: oklch(51% 0.216 289); --proj-rangkum: oklch(50.9% 0.188 355); --proj-applocker: oklch(49.3% 0.198 22); --proj-unalzheimer: oklch(47% 0.078 212);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 0px; --radius-input: 0px; --radius-pill: 2px;
+  --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em; --display-weight: 800;
+
+  --container: 1280px; --gutter: 40px; --gap-columns: 32px; --nav-height: 56px; --ruler-rail: 60px; --ruler-ghost: 3px; --ruler-heading: 34px; --ruler-slot: 20px;
+  --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+}
+
+:root.theme-dark {
+  color-scheme: dark;
+  --color-paper: #121316; --color-paper-2: #101014; --color-paper-3: #060607;
+  --color-ink: #f2f1ee; --color-ink-2: #f2f1ee99; --color-ink-strong: #fffffe;
+  --color-muted: #f2f1ee99; --color-rule: #f2f1ee26; --color-rule-2: #f2f1ee66;
+  --color-accent: #2d81ff; --color-accent-ink: #74aaff; --color-focus: #74aaff;
+  --color-flip: #fffffe; --color-flip-label: #0b0b0c;
+  --color-error: #ff6259;
+  --color-console: #060607; --color-cli-fg: #f2f1ee;
+  --proj-silsilahku: oklch(75.5% 0.126 260); --proj-edureflect: oklch(75.5% 0.141 295); --proj-rangkum: oklch(75.1% 0.174 353); --proj-applocker: oklch(63.8% 0.218 14); --proj-unalzheimer: oklch(77.4% 0.115 218);
+}
+
+:root.theme-matrix {
+  --color-paper: oklch(13% 0.018 150); --color-paper-2: oklch(16.5% 0.02 150); --color-paper-3: oklch(9% 0.012 150);
+  --color-ink: oklch(88% 0.07 148); --color-ink-2: oklch(70% 0.04 148); --color-ink-strong: oklch(94% 0.05 148);
+  --color-accent: oklch(74% 0.16 148); --color-accent-ink: oklch(80% 0.15 148); --color-focus: oklch(80% 0.15 148);
+  --color-flip: oklch(88% 0.07 148); --color-flip-label: oklch(11% 0.015 150);
+  --color-error: oklch(69.7% 0.193 27);
+  --color-console: oklch(9% 0.012 150); --color-cli-fg: oklch(88% 0.07 148);
+  --proj-silsilahku: oklch(82% 0.12 150); --proj-edureflect: oklch(82% 0.12 150); --proj-rangkum: oklch(82% 0.12 150); --proj-applocker: oklch(82% 0.12 150); --proj-unalzheimer: oklch(82% 0.12 150);
+}
+
+:root.theme-win95 {
+  --color-paper: oklch(90% 0.006 230); --color-paper-2: oklch(94% 0.005 230); --color-paper-3: oklch(86% 0.008 230);
+  --color-ink: oklch(18% 0.01 250); --color-ink-2: oklch(34% 0.012 250); --color-ink-strong: oklch(12% 0.01 250);
+  --color-accent: oklch(60% 0.09 195); --color-accent-ink: oklch(18% 0.06 210); --color-focus: oklch(18% 0.06 210);
+  --color-flip: oklch(18% 0.01 250); --color-flip-label: oklch(94% 0.005 230);
+  --proj-silsilahku: oklch(42% 0.12 250); --proj-edureflect: oklch(44% 0.15 290); --proj-rangkum: oklch(44% 0.14 355); --proj-applocker: oklch(43% 0.15 22); --proj-unalzheimer: oklch(40% 0.07 212);
+}
