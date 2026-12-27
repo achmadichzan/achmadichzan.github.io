@@ -34,7 +34,7 @@ export function triggerHtmxNotification(msg) {
     drawer.classList.add('open');
     if (trigger) trigger.setAttribute('aria-expanded', 'true');
     const entry = document.createElement('div');
-    entry.innerHTML = `<span style="color:#00FF66;">&gt; [SYS_EVENT]</span> ${escapeHtml(msg)}`;
+    entry.innerHTML = `<span class="cli-ok">&gt; ${escapeHtml(msg)}</span>`;
     screen.appendChild(entry);
     screen.scrollTop = screen.scrollHeight;
   }
@@ -159,8 +159,7 @@ export function initCliInput() {
     const chars = '0123456789ABCDEF$#@%*+-=';
     let ticks = 0;
     const matrixBlock = document.createElement('div');
-    matrixBlock.style.color = '#00FF66';
-    matrixBlock.style.fontFamily = 'monospace';
+    matrixBlock.className = 'cli-ok';
     cliScreen.appendChild(matrixBlock);
 
     matrixInterval = setInterval(() => {
@@ -174,7 +173,7 @@ export function initCliInput() {
       if (ticks > 18) {
         clearInterval(matrixInterval);
         matrixInterval = null;
-        matrixBlock.innerHTML = `<span style="color:#00FF66;">[MATRIX STREAM COMPLETED // ACCESS GRANTED]</span>`;
+        matrixBlock.innerHTML = `<span class="cli-ok">Matrix stream completed.</span>`;
         cliScreen.scrollTop = cliScreen.scrollHeight;
       }
     }, 60);
@@ -232,7 +231,7 @@ export function initCliInput() {
       historyIndex = -1;
 
       const logRow = document.createElement('div');
-      logRow.innerHTML = `<span style="color:#FFF;">&gt; ${escapeHtml(rawCmd)}</span>`;
+      logRow.innerHTML = `<span class="cli-cmd">&gt; ${escapeHtml(rawCmd)}</span>`;
       cliScreen.appendChild(logRow);
 
       const responseRow = document.createElement('div');
@@ -242,7 +241,7 @@ export function initCliInput() {
       const arg = parts[1] || '';
 
       if (mainCmd === 'help') {
-        responseRow.innerHTML = `Available commands: <br>- <strong>status</strong>: View availability &amp; location<br>- <strong>stack</strong>: List core technologies<br>- <strong>skills</strong>: Visual ASCII proficiency breakdown<br>- <strong>projects</strong>: View deployed applications<br>- <strong>experience</strong> / <strong>cv</strong>: Work history breakdown<br>- <strong>matrix</strong>: Run terminal stream easter egg<br>- <strong>lang [en|id]</strong> / <strong>bahasa</strong>: Switch interface language<br>- <strong>theme [light|win95|matrix|dark]</strong>: Switch theme mode<br>- <strong>win95</strong>: Activate Dial-Up 90s / Windows 95 theme<br>- <strong>contact</strong>: View contact channels<br>- <strong>email</strong>: Copy email address to clipboard<br>- <strong>whoami</strong>: Display visitor hardware session<br>- <strong>repo</strong>: Visit GitHub repository<br>- <strong>clear</strong>: Reset terminal screen`;
+        responseRow.innerHTML = `Available commands: <br>- <strong>status</strong>: View availability &amp; location<br>- <strong>stack</strong>: List core technologies<br>- <strong>skills</strong>: Visual ASCII proficiency breakdown<br>- <strong>projects</strong>: View deployed applications<br>- <strong>experience</strong> / <strong>cv</strong>: Work history breakdown<br>- <strong>matrix</strong>: Play the Matrix stream<br>- <strong>lang [en|id]</strong> / <strong>bahasa</strong>: Switch interface language<br>- <strong>theme [light|win95|matrix|dark]</strong>: Switch theme mode<br>- <strong>win95</strong>: Switch to the Windows 95 theme<br>- <strong>contact</strong>: View contact channels<br>- <strong>email</strong>: Copy email address to clipboard<br>- <strong>whoami</strong>: Display visitor hardware session<br>- <strong>repo</strong>: Visit GitHub repository<br>- <strong>clear</strong>: Reset terminal screen`;
       } else if (mainCmd === 'status') {
         responseRow.innerHTML =
           document.documentElement.lang === 'id'
@@ -253,12 +252,12 @@ export function initCliInput() {
       } else if (mainCmd === 'skills') {
         responseRow.innerHTML = `[CORE COMPETENCY TREE]<br>PHP / LARAVEL       [████████████████░░] 88%<br>KOTLIN / ANDROID    [█████████████████░] 92%<br>PYTHON / YOLO / ML  [███████████████░░░] 82%<br>MYSQL / DOCKER / CI [███████████████░░░] 85%`;
       } else if (mainCmd === 'projects') {
-        responseRow.innerHTML = `DEPLOYMENTS:<br>1. <a href="https://silsilahku.achmadichzan9.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Silsilahku</a> (<a href="https://github.com/achmadichzan/silsilahku" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Repo</a>) - Svelte, SQLite, Canvas Graph<br>2. <a href="https://huggingface.co/spaces/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">EduReflect</a> (<a href="https://github.com/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Repo</a>) - Python, YOLO, Computer Vision<br>3. <a href="https://github.com/achmadichzan/Rangkum" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Rangkum</a> (Kotlin, Vosk STT, AI Summarizer)<br>4. <a href="https://github.com/achmadichzan/app_locker" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">App Locker</a> (Rust, Slint UI, Windows NTDLL, Named Pipes IPC)<br>5. <a href="https://github.com/achmadichzan/Unalzheimer" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Unalzheimer</a> (Kotlin, Jetpack Compose, MVVM, DataStore)`;
+        responseRow.innerHTML = `DEPLOYMENTS:<br>1. <a href="https://silsilahku.achmadichzan9.workers.dev/" target="_blank" rel="noopener noreferrer" class="cli-link">Silsilahku</a> (<a href="https://github.com/achmadichzan/silsilahku" target="_blank" rel="noopener noreferrer" class="cli-link">Repo</a>) - Svelte, SQLite, Canvas Graph<br>2. <a href="https://huggingface.co/spaces/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer" class="cli-link">EduReflect</a> (<a href="https://github.com/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer" class="cli-link">Repo</a>) - Python, YOLO, Computer Vision<br>3. <a href="https://github.com/achmadichzan/Rangkum" target="_blank" rel="noopener noreferrer" class="cli-link">Rangkum</a> (Kotlin, Vosk STT, AI Summarizer)<br>4. <a href="https://github.com/achmadichzan/app_locker" target="_blank" rel="noopener noreferrer" class="cli-link">App Locker</a> (Rust, Slint UI, Windows NTDLL, Named Pipes IPC)<br>5. <a href="https://github.com/achmadichzan/Unalzheimer" target="_blank" rel="noopener noreferrer" class="cli-link">Unalzheimer</a> (Kotlin, Jetpack Compose, MVVM, DataStore)`;
       } else if (mainCmd === 'experience' || mainCmd === 'cv' || mainCmd === 'resume') {
         responseRow.innerHTML =
           document.documentElement.lang === 'id'
             ? `LOG PENGALAMAN:<br>- Jan 2026 - Sekarang: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: Siswa Bootcamp Machine Learning @ Dicoding Indonesia<br>- Des 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Peserta Mobile Cohort @ Bangkit Academy`
-            : `EXPERIENCE LOG:<br>- Jan 2026 - Present: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: ML Cohort @ Dicoding Indonesia<br>- Dec 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Mobile Cohort @ Bangkit Academy`;
+            : `EXPERIENCE LOG:<br>- Jan 2026 - Aug 2026: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: ML Cohort @ Dicoding Indonesia<br>- Dec 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Mobile Cohort @ Bangkit Academy`;
       } else if (mainCmd === 'matrix') {
         runMatrixEffect();
         this.value = '';
@@ -281,21 +280,21 @@ export function initCliInput() {
         responseRow.innerHTML = `LANGUAGE: Bahasa Indonesia diaktifkan.`;
       } else if (mainCmd === 'win95' || mainCmd === 'dialup' || mainCmd === 'retro') {
         setTheme('win95', false);
-        responseRow.innerHTML = `THEME: Dial-Up 90s / Windows 95 Retro Theme activated.`;
-        showToast('Win95 Theme Activated');
+        responseRow.innerHTML = `Windows 95 theme enabled.`;
+        showToast('Windows 95 theme enabled');
       } else if (mainCmd === 'dark') {
         setTheme('dark', false);
-        responseRow.innerHTML = `THEME: DARK Mode activated.`;
-        showToast('Dark Mode Activated');
+        responseRow.innerHTML = `Dark theme enabled.`;
+        showToast('Dark theme enabled');
       } else if (mainCmd === 'theme') {
         if (VALID_THEMES.includes(arg)) {
           setTheme(arg, false);
-          responseRow.innerHTML = `THEME: ${arg.toUpperCase()} Mode activated.`;
-          showToast(`${arg.toUpperCase()} Mode Activated`);
+          responseRow.innerHTML = `Theme: ${arg}.`;
+          showToast(`${arg} theme enabled`);
         } else if (arg === 'reset' || arg === 'brutalist') {
           setTheme('light', false);
-          responseRow.innerHTML = `THEME: Neo-Brutalist Light Mode restored.`;
-          showToast('Brutalist Theme Restored');
+          responseRow.innerHTML = `Light theme restored.`;
+          showToast('Light theme restored');
         } else {
           responseRow.innerHTML = `Usage: theme [light | win95 | matrix | dark]`;
         }
@@ -303,15 +302,15 @@ export function initCliInput() {
         const specs = getClientStaticSpecs();
         responseRow.innerHTML = `SESSION: ${escapeHtml(specs.os)} Client | ${escapeHtml(specs.cores)} | ${escapeHtml(specs.res)}`;
       } else if (mainCmd === 'sudo') {
-        responseRow.innerHTML = `<span style="color:#FF4444;">Permission denied: User 'guest' is not in the sudoers file. This incident will be logged.</span>`;
+        responseRow.innerHTML = `<span class="cli-err">Permission denied: user 'guest' is not in the sudoers file.</span>`;
       } else if (mainCmd === 'contact') {
-        responseRow.innerHTML = `WhatsApp: <a href="https://wa.me/6282291871923?text=Halo%20Achmad%20Ichzan,%20saya%20tertarik%20untuk%20diskusi%20proyek." target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">082291871923 (Chat Direct)</a><br>Instagram: <a href="https://instagram.com/achmadichzan_" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">@achmadichzan_</a><br>Email: <a href="mailto:achmadichzan9@gmail.com" style="color:inherit;text-decoration:underline;">achmadichzan9@gmail.com</a>`;
+        responseRow.innerHTML = `WhatsApp: <a href="https://wa.me/6282291871923?text=Halo%20Achmad%20Ichzan,%20saya%20tertarik%20untuk%20diskusi%20proyek." target="_blank" rel="noopener noreferrer" class="cli-link">082291871923 (Chat Direct)</a><br>Instagram: <a href="https://instagram.com/achmadichzan_" target="_blank" rel="noopener noreferrer" class="cli-link">@achmadichzan_</a><br>Email: <a href="mailto:achmadichzan9@gmail.com" class="cli-link">achmadichzan9@gmail.com</a>`;
       } else if (mainCmd === 'email') {
         if (navigator.clipboard) {
           navigator.clipboard
             .writeText('achmadichzan9@gmail.com')
             .then(() => {
-              responseRow.innerHTML = `COPIED: achmadichzan9@gmail.com to clipboard.`;
+              responseRow.innerHTML = `Copied achmadichzan9@gmail.com to the clipboard.`;
               showToast('Email address copied to clipboard');
             })
             .catch(() => {
@@ -322,14 +321,14 @@ export function initCliInput() {
         }
       } else if (mainCmd === 'repo') {
         window.open('https://github.com/achmadichzan', '_blank', 'noopener,noreferrer');
-        responseRow.innerHTML = `OPENED: https://github.com/achmadichzan`;
+        responseRow.innerHTML = `Opened https://github.com/achmadichzan`;
       } else if (mainCmd === 'clear') {
-        cliScreen.innerHTML = `<div>DEV_ROOT v1.0.0 (x86_64-pc-none-elf)</div><div>Type 'help', 'status', 'clear', or 'contact' to interact.</div><div style="color: #888888;">----------------------------------------</div>`;
+        cliScreen.innerHTML = `<div>Achmad Ichzan terminal</div><div>Type 'help', 'status', 'clear', or 'contact' to interact.</div><div class="cli-muted">Try status, stack, projects, contact, or theme.</div>`;
         this.value = '';
         updateGhostSuggestion('');
         return;
       } else {
-        responseRow.innerHTML = `<span style="color:#FF4444;">Command not recognized: '${escapeHtml(rawCmd)}'. Type 'help' for options.</span>`;
+        responseRow.innerHTML = `<span class="cli-err">Command not recognized: '${escapeHtml(rawCmd)}'. Type 'help' for options.</span>`;
       }
 
       cliScreen.appendChild(responseRow);

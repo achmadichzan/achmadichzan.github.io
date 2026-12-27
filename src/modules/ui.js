@@ -1,5 +1,4 @@
 import { getStoredTheme } from './theme.js';
-import { getStoredLanguage, TRANSLATIONS } from './i18n.js';
 import { showToast, resetTelemetryElsCache } from '../utils/dom.js';
 
 export function toggleMobileNav(e) {
@@ -31,99 +30,45 @@ export function initTerminalPreloader() {
   if (!preloader || !spinner) return;
 
   const currentTheme = getStoredTheme();
-  if (currentTheme === 'win95') {
-    if (headerSpan) headerSpan.textContent = 'Microsoft Windows 95 // Starting...';
-    if (promptEl) promptEl.textContent = 'C:\\ACHMAD_ICHZAN> ';
-  } else if (currentTheme === 'matrix') {
-    if (headerSpan) headerSpan.textContent = 'MATRIX_SYS // DECRYPTING_NODE';
-    if (promptEl) promptEl.textContent = 'root@matrix:~#';
+  if (headerSpan) {
+    if (currentTheme === 'win95') headerSpan.textContent = 'Starting';
+    else if (currentTheme === 'matrix') headerSpan.textContent = 'Decrypting';
+    else headerSpan.textContent = 'Loading';
   }
+  if (promptEl) promptEl.textContent = 'Achmad Ichzan';
+
+  const dismiss = () => {
+    if (preloader.classList.contains('hide')) return;
+    preloader.classList.add('hide');
+    setTimeout(() => preloader.remove(), 320);
+  };
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
-    preloader.classList.add('hide');
-    document.body.style.overflow = '';
-    setTimeout(() => preloader.remove(), 200);
+    dismiss();
     return;
   }
 
-  document.body.style.overflow = 'hidden';
-  const frames = currentTheme === 'win95' ? ['[■░░░░]', '[■■░░░]', '[■■■░░]', '[■■■■░]', '[■■■■■]'] : ['|', '/', '-', '\\'];
-  let frameIdx = 0;
-
-  const spinnerInterval = setInterval(() => {
-    frameIdx = (frameIdx + 1) % frames.length;
-    spinner.textContent = frames[frameIdx];
-  }, currentTheme === 'win95' ? 70 : 75);
-
-  const dismissPreloader = () => {
-    clearInterval(spinnerInterval);
-    preloader.classList.add('hide');
-    document.body.style.overflow = '';
-    setTimeout(() => preloader.remove(), 350);
-  };
-
   if (document.readyState === 'complete') {
-    setTimeout(dismissPreloader, 350);
+    setTimeout(dismiss, 180);
   } else {
-    window.addEventListener('load', () => setTimeout(dismissPreloader, 250));
-    setTimeout(dismissPreloader, 800);
+    window.addEventListener('load', () => setTimeout(dismiss, 180), { once: true });
+    setTimeout(dismiss, 600);
   }
 }
 
 export function initTypewriterBio() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const typewriterText = document.getElementById('typewriterText');
-  const typewriterBio = document.getElementById('typewriterBio');
+  // The profile text is visible at rest; the cursor elements stay in the DOM for wiring.
   const initCursor = document.getElementById('initCursor');
   const bioCursor = document.getElementById('bioCursor');
-
-  if (typewriterText && typewriterBio && !prefersReducedMotion) {
-    const dict = TRANSLATIONS[getStoredLanguage()] || TRANSLATIONS.en;
-    const promptPhrase = dict['about.promptInit'] || 'System initialized...';
-    const bioParagraph =
-      dict['about.bio'] ||
-      'I build production web applications with PHP/Laravel, develop native Android apps with Kotlin, and apply machine learning with Python/TensorFlow. Focused on writing clean, maintainable code with Clean Architecture, and delivering reliable systems from frontend to backend.';
-
-    let promptIndex = 0;
-    let bioIndex = 0;
-
-    typewriterText.textContent = '';
-    typewriterBio.textContent = '';
-
-    function typePrompt() {
-      if (promptIndex < promptPhrase.length) {
-        typewriterText.textContent += promptPhrase.charAt(promptIndex);
-        promptIndex++;
-        const delay = Math.floor(35 + Math.random() * 30);
-        setTimeout(typePrompt, delay);
-      } else {
-        setTimeout(() => {
-          if (initCursor) initCursor.style.display = 'none';
-          if (bioCursor) bioCursor.style.display = 'inline-block';
-          typeBio();
-        }, 250);
-      }
-    }
-
-    function typeBio() {
-      if (bioIndex < bioParagraph.length) {
-        typewriterBio.textContent += bioParagraph.charAt(bioIndex);
-        bioIndex++;
-        const delay = Math.floor(10 + Math.random() * 15);
-        setTimeout(typeBio, delay);
-      }
-    }
-
-    const startDelay = document.getElementById('terminalPreloader') ? 450 : 150;
-    setTimeout(typePrompt, startDelay);
-  }
+  if (initCursor) initCursor.style.display = 'none';
+  if (bioCursor) bioCursor.style.display = 'none';
 }
 
 export function initScrollAnimations() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Marquee clone
+  // Keep one telemetry copy for assistive tech only; the readout is a static grid.
   const telemetryTrack = document.querySelector('.telemetry-track');
   const telemetryOriginal = telemetryTrack && telemetryTrack.querySelector('.telemetry-content');
   if (telemetryTrack && telemetryOriginal) {
@@ -133,28 +78,7 @@ export function initScrollAnimations() {
     resetTelemetryElsCache();
   }
 
-  // Scroll reveal
-  if (!prefersReducedMotion) {
-    const revealElements = document.querySelectorAll('.reveal');
-    if (revealElements.length > 0) {
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      revealElements.forEach((el) => revealObserver.observe(el));
-    }
-  } else {
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-  }
-
-  // Metric count-up
+  // Metric count-up on the three figures the owner supplied.
   if (!prefersReducedMotion) {
     const metricVals = document.querySelectorAll('.metric-val');
     if (metricVals.length > 0) {
@@ -169,7 +93,7 @@ export function initScrollAnimations() {
                 const target = parseInt(match[1], 10);
                 const suffix = raw.replace(match[1], '');
                 let current = 0;
-                const step = Math.max(1, Math.floor(target / 30));
+                const step = Math.max(1, Math.floor(target / 10));
                 const interval = setInterval(() => {
                   current += step;
                   if (current >= target) {
@@ -177,7 +101,7 @@ export function initScrollAnimations() {
                     clearInterval(interval);
                   }
                   el.textContent = current + suffix;
-                }, 30);
+                }, 20);
               }
               metricObserver.unobserve(el);
             }
@@ -189,7 +113,7 @@ export function initScrollAnimations() {
     }
   }
 
-  // Scrollspy
+  // Scrollspy for the four section links.
   const sections = document.querySelectorAll('main > section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
   if (sections.length > 0 && navAnchors.length > 0) {
@@ -225,7 +149,7 @@ export function initServiceWorker() {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      showToast('System updated: new build active');
+      showToast('New version loaded');
     });
   }
 }

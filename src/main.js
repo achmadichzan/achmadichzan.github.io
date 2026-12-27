@@ -10,6 +10,13 @@ import {
   initScrollAnimations,
   initServiceWorker
 } from './modules/ui.js';
+import {
+  initSmoothScroll,
+  scrollToTop,
+  initHeaderScrollState,
+  initScrollReveals
+} from './modules/motion.js';
+import { initRulerRail } from './modules/ruler.js';
 
 window.addEventListener('error', (e) => {
   console.error('[SYS_ERROR]', e.message);
@@ -22,6 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentLang = getStoredLanguage();
   setTheme(getStoredTheme(), false);
   setLanguage(currentLang, false);
+  initSmoothScroll();
+  initHeaderScrollState();
+  initRulerRail();
+  initScrollReveals();
   initTerminalPreloader();
   initDraggableCli();
   initHeroMatrixRain();
@@ -49,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navLogo.addEventListener('click', (e) => {
       e.preventDefault();
       closeMobileNav();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop();
     });
   }
 
@@ -77,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
       const current = getStoredTheme();
-      const nextTheme = current === 'win95' ? 'light' : 'win95';
+      const nextTheme = current === 'dark' ? 'light' : 'dark';
       setTheme(nextTheme, true);
     });
   }

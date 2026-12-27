@@ -3,9 +3,22 @@ import { showToast } from '../utils/dom.js';
 export const VALID_THEMES = ['light', 'win95', 'matrix', 'dark'];
 
 let updateHeroMatrixRainState = null;
+let themeAnimTimer = 0;
 
 export function setTheme(theme, notify = false) {
-  const validTheme = VALID_THEMES.includes(theme) ? theme : 'light';
+  const validTheme = VALID_THEMES.includes(theme) ? theme : 'dark';
+  const previousTheme = getStoredTheme();
+  const root = document.documentElement;
+
+  if (previousTheme !== validTheme) {
+    root.classList.add('theme-anim');
+    window.clearTimeout(themeAnimTimer);
+    themeAnimTimer = window.setTimeout(() => {
+      root.classList.remove('theme-anim');
+      themeAnimTimer = 0;
+    }, 450);
+    root.offsetWidth;
+  }
 
   const themeClasses = ['theme-dark', 'theme-matrix', 'theme-win95'];
   document.body.classList.remove(...themeClasses);
@@ -19,29 +32,25 @@ export function setTheme(theme, notify = false) {
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
   if (metaThemeColor) {
-    const colors = { light: '#F4F4F0', win95: '#008080', matrix: '#0D0208', dark: '#000000' };
-    metaThemeColor.setAttribute('content', colors[validTheme] || '#F4F4F0');
+    const colors = { light: '#f2f1ee', win95: '#dfe3ea', matrix: '#0b120e', dark: '#121316' };
+    metaThemeColor.setAttribute('content', colors[validTheme] || '#f2f1ee');
   }
 
   const themeBtn = document.getElementById('themeToggleBtn');
   if (themeBtn) {
-    if (validTheme === 'win95') {
-      themeBtn.setAttribute('title', 'Switch to Neo-Brutalist Theme');
-      themeBtn.setAttribute('aria-label', 'Switch to Neo-Brutalist Theme');
-    } else {
-      themeBtn.setAttribute('title', 'Switch to Windows 95 Retro Theme');
-      themeBtn.setAttribute('aria-label', 'Switch to Windows 95 Retro Theme');
-    }
+    const nextTheme = validTheme === 'dark' ? 'light' : 'dark';
+    themeBtn.setAttribute('title', `Switch to ${nextTheme} theme`);
+    themeBtn.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
   }
 
   const cliHeaderTitle = document.querySelector('.cli-header span');
   if (cliHeaderTitle) {
     if (validTheme === 'win95') {
-      cliHeaderTitle.textContent = 'MS-DOS Prompt - DEV_ROOT';
+      cliHeaderTitle.textContent = 'MS-DOS Prompt';
     } else if (validTheme === 'matrix') {
-      cliHeaderTitle.textContent = 'CYBER_NODE // 0xROOT';
+      cliHeaderTitle.textContent = 'Matrix node';
     } else {
-      cliHeaderTitle.textContent = 'TERMINAL_SESSION // ROOT';
+      cliHeaderTitle.textContent = 'Terminal';
     }
   }
 
@@ -55,10 +64,10 @@ export function setTheme(theme, notify = false) {
 
   if (notify) {
     const messages = {
-      light: 'Neo-Brutalist Light Mode activated',
-      win95: 'Dial-Up 90s / Windows 95 Retro Theme activated',
-      matrix: 'Cyber Matrix Terminal Mode activated',
-      dark: 'Inverted Dark Mode activated'
+      light: 'Light theme enabled',
+      win95: 'Windows 95 theme enabled',
+      matrix: 'Matrix theme enabled',
+      dark: 'Dark theme enabled'
     };
     showToast(messages[validTheme]);
   }
@@ -71,7 +80,7 @@ export function getStoredTheme() {
       return saved;
     }
   } catch (e) {}
-  return 'light';
+  return 'dark';
 }
 
 export function initHeroMatrixRain() {
@@ -136,10 +145,10 @@ export function initHeroMatrixRain() {
     const width = canvas.width / dpr;
     const height = canvas.height / dpr;
 
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.fillStyle = 'rgba(9, 18, 14, 0.12)';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.font = `bold ${fontSize}px 'Space Mono', 'Courier New', monospace`;
+    ctx.font = `bold ${fontSize}px 'Geist Mono', ui-monospace, monospace`;
 
     for (let i = 0; i < columns; i++) {
       const char = charArray[Math.floor(Math.random() * charArray.length)];
@@ -147,13 +156,10 @@ export function initHeroMatrixRain() {
       const y = drops[i] * fontSize;
 
       if (y > 0) {
-        ctx.fillStyle = '#E8FFE8';
-        ctx.shadowColor = '#00FF66';
-        ctx.shadowBlur = 4;
+        ctx.fillStyle = '#d7ffdf';
         ctx.fillText(char, x, y);
 
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#00FF66';
+        ctx.fillStyle = '#5ff08a';
         const trailChar = charArray[Math.floor(Math.random() * charArray.length)];
         ctx.fillText(trailChar, x, y - fontSize);
       }

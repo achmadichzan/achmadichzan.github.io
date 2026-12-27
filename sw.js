@@ -1,9 +1,11 @@
-const CACHE_NAME = 'portfolio-v1.2.0';
+const CACHE_NAME = 'portfolio-v2.4.26';
 const CORE_ASSETS = [
   './',
   './index.html',
   './404.html',
   './style.css',
+  './tokens.css',
+  './base.css',
   './src/main.js',
   './theme-init.js',
   './manifest.webmanifest',
@@ -18,8 +20,15 @@ const CORE_ASSETS = [
   './assets/cursor-matrix-default.svg',
   './assets/cursor-matrix-pointer.svg',
   './assets/cursor-matrix-text.svg',
-  './assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2',
-  './assets/fonts/i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2'
+  './assets/fonts/archivo-variable-latin.woff2',
+  './assets/fonts/inter-variable-latin.woff2',
+  './assets/fonts/geist-mono-latin.woff2',
+  './assets/screens/silsilahku-canvas.webp',
+  './assets/screens/rangkum-summary.webp',
+  './assets/screens/edureflect-upload.webp',
+  './assets/vendor/lenis.min.js',
+  './assets/vendor/gsap.min.js',
+  './assets/vendor/ScrollTrigger.min.js'
 ];
 
 self.addEventListener('install', (event) => {
