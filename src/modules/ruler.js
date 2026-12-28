@@ -36,7 +36,7 @@ const LETTER_STAGGER = 0.16;
 const LETTER_ARC = 28;
 const HOVER_COLOR_TAU = 0.08;
 const SECTION_SOURCES = [
-  { id: 'hero', selector: '.nav-logo', fallback: 'Achmad Ichzan' },
+  { id: 'hero', selector: '.hero-wordmark', fallback: 'Achmad Ichzan' },
   { id: 'about', selector: '#about-title', fallback: 'About me' },
   { id: 'stack', selector: '#stack-title', fallback: 'Tech stack' },
   { id: 'projects', selector: '#projects-title', fallback: 'Selected work' },
