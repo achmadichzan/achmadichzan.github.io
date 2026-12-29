@@ -68,20 +68,6 @@
   --proj-silsilahku: oklch(75.5% 0.126 260); --proj-edureflect: oklch(75.5% 0.141 295); --proj-rangkum: oklch(75.1% 0.174 353); --proj-applocker: oklch(63.8% 0.218 14); --proj-unalzheimer: oklch(77.4% 0.115 218);
 }
 
-:root.theme-matrix {
-  --color-paper: oklch(13% 0.018 150); --color-paper-2: oklch(16.5% 0.02 150); --color-paper-3: oklch(9% 0.012 150);
-  --color-ink: oklch(88% 0.07 148); --color-ink-2: oklch(70% 0.04 148); --color-ink-strong: oklch(94% 0.05 148);
-  --color-accent: oklch(74% 0.16 148); --color-accent-ink: oklch(80% 0.15 148); --color-focus: oklch(80% 0.15 148);
-  --color-flip: oklch(88% 0.07 148); --color-flip-label: oklch(11% 0.015 150);
-  --color-error: oklch(69.7% 0.193 27);
-  --color-console: oklch(9% 0.012 150); --color-cli-fg: oklch(88% 0.07 148);
-  --proj-silsilahku: oklch(82% 0.12 150); --proj-edureflect: oklch(82% 0.12 150); --proj-rangkum: oklch(82% 0.12 150); --proj-applocker: oklch(82% 0.12 150); --proj-unalzheimer: oklch(82% 0.12 150);
-}
-
-:root.theme-win95 {
-  --color-paper: oklch(90% 0.006 230); --color-paper-2: oklch(94% 0.005 230); --color-paper-3: oklch(86% 0.008 230);
-  --color-ink: oklch(18% 0.01 250); --color-ink-2: oklch(34% 0.012 250); --color-ink-strong: oklch(12% 0.01 250);
-  --color-accent: oklch(60% 0.09 195); --color-accent-ink: oklch(18% 0.06 210); --color-focus: oklch(18% 0.06 210);
-  --color-flip: oklch(18% 0.01 250); --color-flip-label: oklch(94% 0.005 230);
-  --proj-silsilahku: oklch(42% 0.12 250); --proj-edureflect: oklch(44% 0.15 290); --proj-rangkum: oklch(44% 0.14 355); --proj-applocker: oklch(43% 0.15 22); --proj-unalzheimer: oklch(40% 0.07 212);
+:root.theme-light {
+  --color-accent: oklch(62.3% 0.204 259); --color-accent-ink: oklch(23.5% 0.10 260); --color-focus: oklch(23.5% 0.10 260);
 }

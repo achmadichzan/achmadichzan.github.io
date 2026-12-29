@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v2.4.28';
+const CACHE_NAME = 'portfolio-v2.4.31';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,15 +17,9 @@ const CORE_ASSETS = [
   './assets/avatar.avif',
   './assets/avatar.webp',
   './assets/og-image.webp',
-  './assets/cursor-matrix-default.svg',
-  './assets/cursor-matrix-pointer.svg',
-  './assets/cursor-matrix-text.svg',
   './assets/fonts/archivo-variable-latin.woff2',
   './assets/fonts/inter-variable-latin.woff2',
   './assets/fonts/geist-mono-latin.woff2',
-  './assets/screens/silsilahku-canvas.webp',
-  './assets/screens/rangkum-summary.webp',
-  './assets/screens/edureflect-upload.webp',
   './assets/vendor/lenis.min.js',
   './assets/vendor/gsap.min.js',
   './assets/vendor/ScrollTrigger.min.js'

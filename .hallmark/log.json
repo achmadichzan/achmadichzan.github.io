@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Framed catalogue",
+  "theme": "custom",
+  "genre": "editorial",
+  "axes": "warm paper / grotesk-heavy / cool blue",
+  "hero": "Ledge of type: full-width name wordmark over a base row of role, actions, and facts",
+  "nav": "Sticky hairline bar with a logo cell, quiet links, inverted hover cells, and an outline action",
+  "footer": "Three-column mast: wordmark and blurb, section links, language and terminal buttons, legal line",
+  "imagery": "Real captures of Silsilahku, Rangkum, and EduReflect plus the owner portrait",
+  "entry": "Full-width name wordmark",
+  "fingerprint": "archivo-800-stretched-wordmark-on-warm-paper-hairline-frame",
+  "sections": [
+   "hero",
+   "about",
+   "stack",
+   "projects",
+   "experience",
+   "contact",
+   "telemetry",
+   "footer"
+  ],
+  "signature": "The full-width ACHMAD ICHZAN wordmark resting over the facts strip",
+  "waived": [],
+  "prompt": "audit lalu redesign ala ArtCraft secara keseluruhan",
+  "date": "2026-12-21"
+ }
+]

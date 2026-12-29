@@ -1,4 +1,4 @@
-import { setTheme, getStoredTheme, initHeroMatrixRain } from './modules/theme.js';
+import { setTheme, getStoredTheme } from './modules/theme.js';
 import { setLanguage, getStoredLanguage } from './modules/i18n.js';
 import { initStaticTelemetry, startTelemetryEngine, stopTelemetryEngine } from './modules/telemetry.js';
 import { toggleCliDrawer, triggerHtmxNotification, initDraggableCli, initCliInput } from './modules/cli.js';
@@ -6,7 +6,6 @@ import {
   toggleMobileNav,
   closeMobileNav,
   initTerminalPreloader,
-  initTypewriterBio,
   initScrollAnimations,
   initServiceWorker
 } from './modules/ui.js';
@@ -17,6 +16,8 @@ import {
   initScrollReveals
 } from './modules/motion.js';
 import { initRulerRail } from './modules/ruler.js';
+import { initHeroIntro } from './modules/hero-intro.js';
+import { initHeroGalaxy } from './modules/hero-galaxy.js';
 
 window.addEventListener('error', (e) => {
   console.error('[SYS_ERROR]', e.message);
@@ -31,14 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang, false);
   initSmoothScroll();
   initHeaderScrollState();
+  initHeroIntro();
   initRulerRail();
+  initHeroGalaxy();
   initScrollReveals();
   initTerminalPreloader();
   initDraggableCli();
-  initHeroMatrixRain();
   initStaticTelemetry();
   startTelemetryEngine();
-  initTypewriterBio();
   initScrollAnimations();
   initCliInput();
   initServiceWorker();

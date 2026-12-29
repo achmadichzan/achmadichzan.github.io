@@ -76,19 +76,14 @@ export function initScrollReveals() {
   const all = gsap.utils.toArray('[data-reveal]');
   if (!all.length) return;
 
-  const heroEls = all.filter((el) => el.closest('#hero'));
+  // Hero copy is revealed by the shared hero intro clock, so keep only sections below it here.
   const scrollEls = all.filter((el) => !el.closest('#hero'));
+  if (!scrollEls.length) return;
 
   // Hold the reveal start state in CSS before the first paint, then move it inline.
   document.documentElement.classList.add('js', 'motion-ready');
   gsap.set(scrollEls, REVEAL_FROM);
-  gsap.set(heroEls, REVEAL_FROM);
   document.documentElement.classList.remove('motion-ready', 'js');
-
-  if (heroEls.length) {
-    const heroTimeline = gsap.timeline({ delay: 0.15 });
-    heroTimeline.to(heroEls, { ...REVEAL_TO, stagger: 0.08 }, 0);
-  }
 
   scrollEls.forEach((el) => {
     if (el.closest('[data-reveal-group]')) return;

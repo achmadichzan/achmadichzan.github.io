@@ -1,5 +1,4 @@
-import { getStoredTheme } from './theme.js';
-import { showToast, resetTelemetryElsCache } from '../utils/dom.js';
+import { showToast } from '../utils/dom.js';
 
 export function toggleMobileNav(e) {
   if (e) e.stopPropagation();
@@ -29,11 +28,8 @@ export function initTerminalPreloader() {
   const headerSpan = preloader ? preloader.querySelector('.preloader-header span') : null;
   if (!preloader || !spinner) return;
 
-  const currentTheme = getStoredTheme();
   if (headerSpan) {
-    if (currentTheme === 'win95') headerSpan.textContent = 'Starting';
-    else if (currentTheme === 'matrix') headerSpan.textContent = 'Decrypting';
-    else headerSpan.textContent = 'Loading';
+    headerSpan.textContent = 'Loading';
   }
   if (promptEl) promptEl.textContent = 'Achmad Ichzan';
 
@@ -57,26 +53,8 @@ export function initTerminalPreloader() {
   }
 }
 
-export function initTypewriterBio() {
-  // The profile text is visible at rest; the cursor elements stay in the DOM for wiring.
-  const initCursor = document.getElementById('initCursor');
-  const bioCursor = document.getElementById('bioCursor');
-  if (initCursor) initCursor.style.display = 'none';
-  if (bioCursor) bioCursor.style.display = 'none';
-}
-
 export function initScrollAnimations() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Keep one telemetry copy for assistive tech only; the readout is a static grid.
-  const telemetryTrack = document.querySelector('.telemetry-track');
-  const telemetryOriginal = telemetryTrack && telemetryTrack.querySelector('.telemetry-content');
-  if (telemetryTrack && telemetryOriginal) {
-    const clone = telemetryOriginal.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    telemetryTrack.appendChild(clone);
-    resetTelemetryElsCache();
-  }
 
   // Metric count-up on the three figures the owner supplied.
   if (!prefersReducedMotion) {

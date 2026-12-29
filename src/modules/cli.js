@@ -1,9 +1,6 @@
 import { escapeHtml, showToast } from '../utils/dom.js';
 import { setLanguage } from './i18n.js';
-import { setTheme, VALID_THEMES } from './theme.js';
 import { getClientStaticSpecs } from './telemetry.js';
-
-let matrixInterval = null;
 
 export function toggleCliDrawer(e) {
   if (e) e.preventDefault();
@@ -16,10 +13,6 @@ export function toggleCliDrawer(e) {
     const input = document.getElementById('cliInput');
     if (input) input.focus();
   } else {
-    if (matrixInterval) {
-      clearInterval(matrixInterval);
-      matrixInterval = null;
-    }
     if (trigger) {
       trigger.focus({ preventScroll: true });
     }
@@ -126,7 +119,7 @@ export function initCliInput() {
 
   const cliCommands = [
     'help', 'status', 'stack', 'skills', 'projects', 'experience', 'cv', 'resume',
-    'contact', 'email', 'repo', 'theme', 'win95', 'matrix', 'dark', 'lang', 'bahasa', 'english', 'indonesia', 'sudo', 'whoami', 'clear'
+    'contact', 'email', 'repo', 'lang', 'bahasa', 'english', 'indonesia', 'sudo', 'whoami', 'clear'
   ];
   const MAX_COMMAND_HISTORY = 50;
   const commandHistory = [];
@@ -152,31 +145,6 @@ export function initCliInput() {
       activeSuggestion = '';
       cliGhostText.innerHTML = '';
     }
-  }
-
-  function runMatrixEffect() {
-    if (matrixInterval) clearInterval(matrixInterval);
-    const chars = '0123456789ABCDEF$#@%*+-=';
-    let ticks = 0;
-    const matrixBlock = document.createElement('div');
-    matrixBlock.className = 'cli-ok';
-    cliScreen.appendChild(matrixBlock);
-
-    matrixInterval = setInterval(() => {
-      let line = '';
-      for (let i = 0; i < 36; i++) {
-        line += chars[Math.floor(Math.random() * chars.length)];
-      }
-      matrixBlock.textContent = line;
-      cliScreen.scrollTop = cliScreen.scrollHeight;
-      ticks++;
-      if (ticks > 18) {
-        clearInterval(matrixInterval);
-        matrixInterval = null;
-        matrixBlock.innerHTML = `<span class="cli-ok">Matrix stream completed.</span>`;
-        cliScreen.scrollTop = cliScreen.scrollHeight;
-      }
-    }, 60);
   }
 
   cliInput.addEventListener('input', function () {
@@ -241,7 +209,7 @@ export function initCliInput() {
       const arg = parts[1] || '';
 
       if (mainCmd === 'help') {
-        responseRow.innerHTML = `Available commands: <br>- <strong>status</strong>: View availability &amp; location<br>- <strong>stack</strong>: List core technologies<br>- <strong>skills</strong>: Visual ASCII proficiency breakdown<br>- <strong>projects</strong>: View deployed applications<br>- <strong>experience</strong> / <strong>cv</strong>: Work history breakdown<br>- <strong>matrix</strong>: Play the Matrix stream<br>- <strong>lang [en|id]</strong> / <strong>bahasa</strong>: Switch interface language<br>- <strong>theme [light|win95|matrix|dark]</strong>: Switch theme mode<br>- <strong>win95</strong>: Switch to the Windows 95 theme<br>- <strong>contact</strong>: View contact channels<br>- <strong>email</strong>: Copy email address to clipboard<br>- <strong>whoami</strong>: Display visitor hardware session<br>- <strong>repo</strong>: Visit GitHub repository<br>- <strong>clear</strong>: Reset terminal screen`;
+        responseRow.innerHTML = `Available commands: <br>- <strong>status</strong>: View availability &amp; location<br>- <strong>stack</strong>: List core technologies<br>- <strong>skills</strong>: Visual ASCII proficiency breakdown<br>- <strong>projects</strong>: View deployed applications<br>- <strong>experience</strong> / <strong>cv</strong>: Work history breakdown<br>- <strong>lang [en|id]</strong> / <strong>bahasa</strong>: Switch interface language<br>- <strong>contact</strong>: View contact channels<br>- <strong>email</strong>: Copy email address to clipboard<br>- <strong>whoami</strong>: Display visitor hardware session<br>- <strong>repo</strong>: Visit GitHub repository<br>- <strong>clear</strong>: Reset terminal screen`;
       } else if (mainCmd === 'status') {
         responseRow.innerHTML =
           document.documentElement.lang === 'id'
@@ -258,10 +226,6 @@ export function initCliInput() {
           document.documentElement.lang === 'id'
             ? `LOG PENGALAMAN:<br>- Jan 2026 - Agu 2026: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: Siswa Bootcamp Machine Learning @ Dicoding Indonesia<br>- Des 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Peserta Mobile Cohort @ Bangkit Academy`
             : `EXPERIENCE LOG:<br>- Jan 2026 - Aug 2026: Full Stack Developer @ PT Global Connection Indonesia<br>- Jul 2025 - Nov 2025: ML Cohort @ Dicoding Indonesia<br>- Dec 2023 - Jan 2024: Mobile Apps Developer @ PT Bank Mandiri (Persero) Tbk.<br>- Feb 2023 - Jul 2023: Mobile Cohort @ Bangkit Academy`;
-      } else if (mainCmd === 'matrix') {
-        runMatrixEffect();
-        this.value = '';
-        return;
       } else if (mainCmd === 'lang' || mainCmd === 'language' || mainCmd === 'bahasa') {
         if (arg === 'id' || arg === 'indonesia' || mainCmd === 'bahasa') {
           setLanguage('id', true);
@@ -278,26 +242,6 @@ export function initCliInput() {
       } else if (mainCmd === 'indonesia' || mainCmd === 'id') {
         setLanguage('id', true);
         responseRow.innerHTML = `LANGUAGE: Bahasa Indonesia diaktifkan.`;
-      } else if (mainCmd === 'win95' || mainCmd === 'dialup' || mainCmd === 'retro') {
-        setTheme('win95', false);
-        responseRow.innerHTML = `Windows 95 theme enabled.`;
-        showToast('Windows 95 theme enabled');
-      } else if (mainCmd === 'dark') {
-        setTheme('dark', false);
-        responseRow.innerHTML = `Dark theme enabled.`;
-        showToast('Dark theme enabled');
-      } else if (mainCmd === 'theme') {
-        if (VALID_THEMES.includes(arg)) {
-          setTheme(arg, false);
-          responseRow.innerHTML = `Theme: ${arg}.`;
-          showToast(`${arg} theme enabled`);
-        } else if (arg === 'reset' || arg === 'brutalist') {
-          setTheme('light', false);
-          responseRow.innerHTML = `Light theme restored.`;
-          showToast('Light theme restored');
-        } else {
-          responseRow.innerHTML = `Usage: theme [light | win95 | matrix | dark]`;
-        }
       } else if (mainCmd === 'whoami') {
         const specs = getClientStaticSpecs();
         responseRow.innerHTML = `SESSION: ${escapeHtml(specs.os)} Client | ${escapeHtml(specs.cores)} | ${escapeHtml(specs.res)}`;
@@ -323,7 +267,7 @@ export function initCliInput() {
         window.open('https://github.com/achmadichzan', '_blank', 'noopener,noreferrer');
         responseRow.innerHTML = `Opened https://github.com/achmadichzan`;
       } else if (mainCmd === 'clear') {
-        cliScreen.innerHTML = `<div>Achmad Ichzan terminal</div><div>Type 'help', 'status', 'clear', or 'contact' to interact.</div><div class="cli-muted">Try status, stack, projects, contact, or theme.</div>`;
+        cliScreen.innerHTML = `<div>Achmad Ichzan terminal</div><div>Type 'help', 'status', 'clear', or 'contact' to interact.</div><div class="cli-muted">Try status, stack, projects, or contact.</div>`;
         this.value = '';
         updateGhostSuggestion('');
         return;

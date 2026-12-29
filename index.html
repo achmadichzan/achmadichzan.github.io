@@ -95,7 +95,11 @@
 
   <header class="top-nav">
     <div class="nav-inner">
-             <a href="#main-content" class="nav-logo" aria-label="Achmad Ichzan">AI</a>
+      <a href="#main-content" class="nav-logo" aria-label="Achmad Ichzan">
+        <svg class="nav-logo-glyph" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <path fill-rule="evenodd" d="M6 100 L32 10 Q34 0 44 0 H56 Q66 0 68 10 L94 100 H70 L64 78 H36 L30 100 Z M42 62 H58 L50 34 Z" />
+        </svg>
+      </a>
 
       <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false"
         aria-controls="navMenuWrapper">
@@ -124,47 +128,78 @@
 
     <!-- Hero -->
     <section class="shell hero" id="hero" aria-labelledby="hero-title">
-      <canvas id="heroMatrixCanvas" class="hero-matrix-bg-canvas" aria-hidden="true"></canvas>
-      <div class="hero-inner">
-        <div class="hero-wordmark" role="img" aria-label="Achmad Ichzan" data-reveal><span aria-hidden="true">Achmad Ichzan</span></div>
+      <div class="stage" data-stage>
+        <canvas id="heroGalaxyCanvas" class="hero-galaxy-canvas" aria-hidden="true"></canvas>
 
-        <div class="hero-bottom">
-          <div class="hero-copy">
-            <h1 id="hero-title" data-reveal data-i18n="hero.headline">Full-stack developer</h1>
-            <p class="hero-lead" data-reveal data-i18n="hero.lead">I build web and Android apps, from database to interface.</p>
+        <div class="stage-content">
+          <div class="hero-wordmark" role="img" aria-label="Achmad Ichzan" data-hero-wordmark>
+            <span class="wm-line" aria-hidden="true">
+              <span class="wm-glyph" data-wm-glyph>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" focusable="false">
+                  <path fill-rule="evenodd" d="M6 100 L32 10 Q34 0 44 0 H56 Q66 0 68 10 L94 100 H70 L64 78 H36 L30 100 Z M42 62 H58 L50 34 Z" />
+                </svg>
+              </span>
+              <span class="wm-letter">C</span>
+              <span class="wm-letter">H</span>
+              <span class="wm-letter">M</span>
+              <span class="wm-letter">A</span>
+              <span class="wm-letter">D</span>
+              <span class="wm-letter wm-space">&nbsp;</span>
+              <span class="wm-letter">I</span>
+              <span class="wm-letter">C</span>
+              <span class="wm-letter">H</span>
+              <span class="wm-letter">Z</span>
+              <span class="wm-letter">A</span>
+              <span class="wm-letter">N</span>
+            </span>
           </div>
 
-          <div class="hero-actions" data-reveal>
+          <div class="stage-copy">
+            <h1 id="hero-title" data-intro-copy data-i18n="hero.headline">Full-stack developer</h1>
+            <p class="hero-lead" data-intro-copy data-i18n="hero.lead">I build web and Android apps, from database to interface.</p>
+          </div>
+
+          <div class="hero-actions" data-intro-copy>
             <div class="hero-buttons">
               <a href="mailto:achmadichzan9@gmail.com?subject=Project%20Inquiry%20//%20Achmad%20Ichzan" class="btn btn-primary"
-                data-notify="Opening a new email to achmadichzan9@gmail.com">Email me</a>
+                data-notify="Opening a new email to achmadichzan9@gmail.com" data-i18n="hero.email">Email me</a>
               <a href="https://wa.me/6282291871923?text=Halo%20Achmad%20Ichzan,%20saya%20tertarik%20untuk%20diskusi%20proyek."
-                target="_blank" rel="noopener noreferrer" class="btn btn-quiet"
-                data-notify="Opening a WhatsApp chat with Achmad Ichzan">WhatsApp</a>
+                target="_blank" rel="noopener noreferrer" class="btn btn-outline"
+                data-notify="Opening a WhatsApp chat with Achmad Ichzan" data-i18n="hero.whatsapp">WhatsApp</a>
             </div>
             <div class="hero-links">
-              <a href="https://github.com/achmadichzan" target="_blank" rel="noopener noreferrer"
-                data-notify="Opened the GitHub profile of achmadichzan">GitHub</a>
-              <a href="https://www.linkedin.com/in/achmadichzan/" target="_blank" rel="noopener noreferrer"
-                data-notify="Opened the LinkedIn profile of achmadichzan">LinkedIn</a>
+              <a href="https://github.com/achmadichzan" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="GitHub profile" title="GitHub profile" data-i18n-aria="hero.githubLabel" data-i18n-title="hero.githubLabel"
+                data-notify="Opened the GitHub profile of achmadichzan">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/achmadichzan/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="LinkedIn profile" title="LinkedIn profile" data-i18n-aria="hero.linkedinLabel" data-i18n-title="hero.linkedinLabel"
+                data-notify="Opened the LinkedIn profile of achmadichzan">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+              </a>
             </div>
           </div>
-        </div>
 
-        <dl class="hero-facts" data-reveal>
-          <div>
-            <dt data-i18n="hero.statusLabel">Status</dt>
-            <dd data-i18n="hero.status">Open to work and freelance</dd>
-          </div>
-          <div>
-            <dt data-i18n="hero.stackLabel">Stack</dt>
-            <dd data-i18n="hero.specStack">Laravel, Kotlin, FastAPI</dd>
-          </div>
-          <div>
-            <dt data-i18n="hero.baseLabel">Base</dt>
-            <dd data-i18n="hero.specBase">Makassar, Indonesia</dd>
-          </div>
-        </dl>
+          <dl class="hero-facts" data-intro-copy>
+            <div>
+              <dt data-i18n="hero.statusLabel">Status</dt>
+              <dd data-i18n="hero.status">Open to work and freelance</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.stackLabel">Stack</dt>
+              <dd data-i18n="hero.specStack">Laravel, Kotlin, FastAPI</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.baseLabel">Base</dt>
+              <dd data-i18n="hero.specBase">Makassar, Indonesia</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -182,8 +217,7 @@
 
           <div class="about-copy">
             <h2 id="about-title" data-reveal data-i18n="about.heading">About me</h2>
-            <span id="typewriterText" hidden></span><span id="initCursor" hidden></span>
-            <p class="about-bio" data-reveal><span id="typewriterBio" data-i18n="about.bio">I build web apps with PHP/Laravel, Android apps with Kotlin, and ML tools with Python/TensorFlow, with clean code and Clean Architecture.</span><span id="bioCursor" hidden></span></p>
+            <p class="about-bio" data-reveal><span id="typewriterBio" data-i18n="about.bio">I build web apps with PHP/Laravel, Android apps with Kotlin, and ML tools with Python/TensorFlow, with clean code and Clean Architecture.</span></p>
 
             <dl class="facts" data-reveal>
               <div>
@@ -279,9 +313,12 @@
         <!-- Silsilahku -->
         <article class="project project-featured project--silsilahku" data-reveal-group>
           <div class="project-body" data-reveal>
+            <div class="project-head">
+              <span class="project-index" aria-hidden="true">01</span>
+              <span class="project-status" data-i18n="proj.liveLabel">Live</span>
+            </div>
             <h3 class="project-title" data-i18n="proj.silsilahkuTitle">Silsilahku</h3>
             <div class="project-meta">
-              <span class="project-status" data-i18n="proj.liveLabel">Live</span>
               <ul class="project-tags" aria-label="Technologies used">
                 <li>Svelte</li>
                 <li>SQLite</li>
@@ -309,11 +346,14 @@
         </article>
 
         <!-- Rangkum -->
-        <article class="project project-featured project-featured--reverse project--rangkum" data-reveal-group>
+        <article class="project project-featured project--rangkum" data-reveal-group>
           <div class="project-body" data-reveal>
+            <div class="project-head">
+              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-status" data-i18n="proj.activeLabel">Active</span>
+            </div>
             <h3 class="project-title" data-i18n="proj.rangkumTitle">Rangkum</h3>
             <div class="project-meta">
-              <span class="project-status" data-i18n="proj.activeLabel">Active</span>
               <ul class="project-tags" aria-label="Technologies used">
                 <li>Kotlin</li>
                 <li>Vosk STT</li>
@@ -341,107 +381,107 @@
 
         <!-- EduReflect -->
         <article class="project project-showcase project--edureflect" data-reveal-group>
-          <div class="showcase-body" data-reveal>
-            <div class="showcase-main">
-              <h3 class="project-title" data-i18n="proj.edureflectTitle">EduReflect</h3>
-              <div class="project-meta">
-                <span class="project-status" data-i18n="proj.liveLabel">Live</span>
-                <ul class="project-tags" aria-label="Technologies used">
-                  <li>Python</li>
-                  <li>YOLO</li>
-                  <li>Computer vision</li>
-                  <li>Hugging Face</li>
-                </ul>
-              </div>
-              <p class="project-desc" data-i18n="proj.edureflectDesc">Reads classroom videos with YOLO to detect seven expressions and suggest teaching adjustments.</p>
+          <div class="project-body" data-reveal>
+            <div class="project-head">
+              <span class="project-index" aria-hidden="true">03</span>
+              <span class="project-status" data-i18n="proj.liveLabel">Live</span>
             </div>
-            <div class="showcase-side">
-              <dl class="project-facts">
-                <div>
-                  <dt data-i18n="proj.detectionLabel">Detection</dt>
-                  <dd data-i18n="proj.edureflectDetection">7 micro-expressions with YOLO</dd>
-                </div>
-                <div>
-                  <dt data-i18n="proj.deployLabel">Deploy</dt>
-                  <dd data-i18n="proj.edureflectDeploy">Hugging Face Spaces</dd>
-                </div>
-              </dl>
-              <div class="project-links">
-                <a href="https://huggingface.co/spaces/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer"
-                  data-notify="Opened the EduReflect live demo" data-i18n="proj.liveDemo">Live demo</a>
-                <a href="https://github.com/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer"
-                  data-notify="Opened the EduReflect repository" data-i18n="proj.viewRepo">View repo</a>
+            <h3 class="project-title" data-i18n="proj.edureflectTitle">EduReflect</h3>
+            <div class="project-meta">
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Python</li>
+                <li>YOLO</li>
+                <li>Computer vision</li>
+                <li>Hugging Face</li>
+              </ul>
+            </div>
+            <p class="project-desc" data-i18n="proj.edureflectDesc">Reads classroom videos with YOLO to detect seven expressions and suggest teaching adjustments.</p>
+            <dl class="project-facts">
+              <div>
+                <dt data-i18n="proj.detectionLabel">Detection</dt>
+                <dd data-i18n="proj.edureflectDetection">7 micro-expressions with YOLO</dd>
               </div>
+              <div>
+                <dt data-i18n="proj.deployLabel">Deploy</dt>
+                <dd data-i18n="proj.edureflectDeploy">Hugging Face Spaces</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer"
+                data-notify="Opened the EduReflect live demo" data-i18n="proj.liveDemo">Live demo</a>
+              <a href="https://github.com/PJK-GU108/EduReflect" target="_blank" rel="noopener noreferrer"
+                data-notify="Opened the EduReflect repository" data-i18n="proj.viewRepo">View repo</a>
             </div>
           </div>
         </article>
 
-        <!-- Text-only project rows -->
-          <!-- App Locker -->
-          <article class="project-row project--applocker">
-            <div class="row-main" data-reveal>
-              <h3 class="project-title" data-i18n="proj.applockerTitle">App Locker</h3>
-              <div class="project-meta">
-                <span class="project-status" data-i18n="proj.activeLabel">Active</span>
-                <ul class="project-tags" aria-label="Technologies used">
-                  <li>Rust</li>
-                  <li>Slint UI</li>
-                  <li>Win32 / NTDLL</li>
-                  <li>Named pipes IPC</li>
-                </ul>
+        <!-- App Locker -->
+        <article class="project project-row project--applocker" data-reveal-group>
+          <div class="project-body" data-reveal>
+            <div class="project-head">
+              <span class="project-index" aria-hidden="true">04</span>
+              <span class="project-status" data-i18n="proj.activeLabel">Active</span>
+            </div>
+            <h3 class="project-title" data-i18n="proj.applockerTitle">App Locker</h3>
+            <div class="project-meta">
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Rust</li>
+                <li>Slint UI</li>
+                <li>Win32 / NTDLL</li>
+                <li>Named pipes IPC</li>
+              </ul>
+            </div>
+            <p class="project-desc" data-i18n="proj.applockerDesc">Blocks Windows apps with a Rust interceptor, NT process calls, and a Slint lock screen.</p>
+            <dl class="project-facts">
+              <div>
+                <dt data-i18n="proj.engineLabel">Engine</dt>
+                <dd data-i18n="proj.applockerEngine">Low-level process interception with NtSuspendProcess</dd>
               </div>
-            </div>
-            <div class="row-desc" data-reveal>
-              <p class="project-desc" data-i18n="proj.applockerDesc">Blocks Windows apps with a Rust interceptor, NT process calls, and a Slint lock screen.</p>
-              <dl class="project-facts">
-                <div>
-                  <dt data-i18n="proj.engineLabel">Engine</dt>
-                  <dd data-i18n="proj.applockerEngine">Low-level process interception with NtSuspendProcess</dd>
-                </div>
-                <div>
-                  <dt data-i18n="proj.archLabel">Architecture</dt>
-                  <dd data-i18n="proj.applockerArch">Cargo workspace with daemon, UI, and watchdog crates</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="row-links" data-reveal>
+              <div>
+                <dt data-i18n="proj.archLabel">Architecture</dt>
+                <dd data-i18n="proj.applockerArch">Cargo workspace with daemon, UI, and watchdog crates</dd>
+              </div>
+            </dl>
+            <div class="project-links">
               <a href="https://github.com/achmadichzan/app_locker" target="_blank" rel="noopener noreferrer"
                 data-notify="Opened the App Locker repository" data-i18n="proj.viewRepo">View repo</a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Unalzheimer -->
-          <article class="project-row project--unalzheimer">
-            <div class="row-main" data-reveal>
-              <h3 class="project-title" data-i18n="proj.unalzheimerTitle">Unalzheimer</h3>
-              <div class="project-meta">
-                <span class="project-status" data-i18n="proj.activeLabel">Active</span>
-                <ul class="project-tags" aria-label="Technologies used">
-                  <li>Kotlin</li>
-                  <li>Jetpack Compose</li>
-                  <li>MVVM / Clean architecture</li>
-                  <li>DataStore</li>
-                </ul>
+        <!-- Unalzheimer -->
+        <article class="project project-row project--unalzheimer" data-reveal-group>
+          <div class="project-body" data-reveal>
+            <div class="project-head">
+              <span class="project-index" aria-hidden="true">05</span>
+              <span class="project-status" data-i18n="proj.activeLabel">Active</span>
+            </div>
+            <h3 class="project-title" data-i18n="proj.unalzheimerTitle">Unalzheimer</h3>
+            <div class="project-meta">
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Kotlin</li>
+                <li>Jetpack Compose</li>
+                <li>MVVM / Clean architecture</li>
+                <li>DataStore</li>
+              </ul>
+            </div>
+            <p class="project-desc" data-i18n="proj.unalzheimerDesc">A 100% Kotlin memory game with 3D card flips, progressive levels, and Compose state.</p>
+            <dl class="project-facts">
+              <div>
+                <dt data-i18n="proj.engineLabel">Engine</dt>
+                <dd data-i18n="proj.unalzheimerEngine">Jetpack Compose 3D flips and StateFlow</dd>
               </div>
-            </div>
-            <div class="row-desc" data-reveal>
-              <p class="project-desc" data-i18n="proj.unalzheimerDesc">A 100% Kotlin memory game with 3D card flips, progressive levels, and Compose state.</p>
-              <dl class="project-facts">
-                <div>
-                  <dt data-i18n="proj.engineLabel">Engine</dt>
-                  <dd data-i18n="proj.unalzheimerEngine">Jetpack Compose 3D flips and StateFlow</dd>
-                </div>
-                <div>
-                  <dt data-i18n="proj.audioLabel">Audio and storage</dt>
-                  <dd data-i18n="proj.unalzheimerAudio">SoundPool and Preferences DataStore</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="row-links" data-reveal>
+              <div>
+                <dt data-i18n="proj.audioLabel">Audio and storage</dt>
+                <dd data-i18n="proj.unalzheimerAudio">SoundPool and Preferences DataStore</dd>
+              </div>
+            </dl>
+            <div class="project-links">
               <a href="https://github.com/achmadichzan/Unalzheimer" target="_blank" rel="noopener noreferrer"
                 data-notify="Opened the Unalzheimer repository" data-i18n="proj.viewRepo">View repo</a>
             </div>
-          </article>
+          </div>
+        </article>
         </div>
       </div>
     </section>
@@ -574,12 +614,7 @@
   <!-- Theme Toggle -->
   <button type="button" class="theme-fab-btn" id="themeToggleBtn" aria-label="Switch to light theme"
     title="Switch to light theme">
-    <svg class="fab-icon-win95" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 18a6 6 0 0 0 0-12z" />
-    </svg>
-    <svg class="fab-icon-brutalist" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+    <svg class="fab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect width="20" height="14" x="2" y="3" rx="2" />
       <path d="M8 21h8M12 17v4" />
@@ -594,7 +629,7 @@
     </div>
     <div class="cli-screen" id="cliScreen">
       <div>Achmad Ichzan, terminal. Type 'help' for commands.</div>
-      <div class="cli-muted">Try status, stack, projects, contact, or theme.</div>
+      <div class="cli-muted">Try status, stack, projects, or contact.</div>
     </div>
     <div class="cli-input-row">
       <span class="cli-prompt-label" aria-hidden="true">&gt;</span>

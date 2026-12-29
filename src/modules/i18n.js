@@ -9,6 +9,10 @@ export const TRANSLATIONS = {
     'nav.cta': 'Get in touch',
     'hero.headline': 'Full-stack developer',
     'hero.lead': 'I build web and Android apps, from database to interface.',
+    'hero.email': 'Email me',
+    'hero.whatsapp': 'WhatsApp',
+    'hero.githubLabel': 'GitHub profile',
+    'hero.linkedinLabel': 'LinkedIn profile',
     'hero.statusLabel': 'Status',
     'hero.status': 'Open to work and freelance',
     'hero.stackLabel': 'Stack',
@@ -88,6 +92,10 @@ export const TRANSLATIONS = {
     'nav.cta': 'Hubungi saya',
     'hero.headline': 'Full-stack developer',
     'hero.lead': 'Saya membangun aplikasi web dan Android, dari backend ke antarmuka.',
+    'hero.email': 'Email saya',
+    'hero.whatsapp': 'WhatsApp',
+    'hero.githubLabel': 'Profil GitHub',
+    'hero.linkedinLabel': 'Profil LinkedIn',
     'hero.statusLabel': 'Status',
     'hero.status': 'Terbuka untuk kerja dan freelance',
     'hero.stackLabel': 'Stack',
@@ -171,6 +179,16 @@ export function setLanguage(lang, notify = false) {
     if (dict[key]) {
       el.innerHTML = dict[key];
     }
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (dict[key]) el.setAttribute('aria-label', dict[key]);
+  });
+
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    if (dict[key]) el.setAttribute('title', dict[key]);
   });
 
   document.querySelectorAll('td[data-label-key]').forEach((cell) => {

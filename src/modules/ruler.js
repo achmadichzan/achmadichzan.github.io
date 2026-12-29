@@ -1,6 +1,7 @@
 // ArtCraft-style scrollbar: a 60px frosted rail with a pixel ruler, accent needle, and rolling percentage.
 
 import { scrollToY } from './motion.js';
+import { HERO_INTRO_TIMING, subscribeHeroIntro, isHeroIntroDone } from './hero-intro.js';
 
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const FINE_POINTER_QUERY = '(pointer: fine) and (hover: hover)';
@@ -32,6 +33,8 @@ const THRESHOLD_PCT = 0.12;
 const QUEUE_ALPHA = 0.35;
 const FLIP_ZONE = 200;
 const DETACH_ZONE = 240;
+const HERO_LEAD = 100;
+const HERO_ZONE = 320;
 const LETTER_STAGGER = 0.16;
 const LETTER_ARC = 28;
 const HOVER_COLOR_TAU = 0.08;
@@ -154,6 +157,13 @@ export function initRulerRail() {
       rows.push(row);
     }
 
+    if (full) {
+      for (const tick of ticks) {
+        tick.style.transform = 'scaleX(0)';
+        tick.style.opacity = '0';
+      }
+    }
+
     let thumb = null;
     if (full) {
       thumb = document.createElement('div');
@@ -224,7 +234,7 @@ export function initRulerRail() {
     let alive = true;
 
     let introDone = !full;
-    let introTween = null;
+    let unsubscribeIntro = null;
     let rowsTransformed = false;
     let ticksStretched = false;
 
@@ -244,18 +254,80 @@ export function initRulerRail() {
     let overlay = null;
     const sectionItems = [];
     let sectionObserver = null;
+
+    const heroWordmark = {
+      ready: false,
+      els: [],
+      baseX: [],
+      baseDocY: [],
+      centerRel: [],
+      widths: [],
+      targetWidths: [],
+      total: 0,
+      targetTotal: 0,
+      targetCenterRel: [],
+      fontPx: 0
+    };
+
+    const measureHeroWordmark = () => {
+      const wordmark = document.querySelector('.hero-wordmark');
+      const line = wordmark ? wordmark.querySelector('.wm-line') : null;
+      if (!wordmark || !line || !isHeroIntroDone()) return false;
+      const items = Array.from(line.children);
+      if (!items.length) return false;
+      items.forEach((el) => {
+        el.style.transform = '';
+        el.style.fontWeight = '';
+        el.style.fontStretch = '';
+        if (el.classList.contains('wm-letter')) el.style.width = '';
+      });
+      const lineRect = line.getBoundingClientRect();
+      const fontPx = parseFloat(getComputedStyle(wordmark).fontSize) || 0;
+      if (!fontPx || !lineRect.width) return false;
+      const rects = items.map((el) => el.getBoundingClientRect());
+      heroWordmark.els = items;
+      heroWordmark.baseX = rects.map((rect) => rect.left + rect.width / 2);
+      heroWordmark.baseDocY = rects.map((rect) => rect.top + rect.height / 2 + window.scrollY);
+      heroWordmark.centerRel = rects.map((rect) => ((rect.left + rect.width / 2) - lineRect.left) / fontPx);
+      heroWordmark.widths = rects.map((rect) => rect.width);
+      // Measure target (heading) widths: 100% stretch, 0 letter-spacing.
+      const prevStretch = wordmark.style.fontStretch;
+      const prevSpacing = wordmark.style.letterSpacing;
+      const prevWeight = wordmark.style.fontWeight;
+      wordmark.style.fontStretch = '100%';
+      wordmark.style.letterSpacing = '0px';
+      wordmark.style.fontWeight = '800';
+      const targetLineRect = line.getBoundingClientRect();
+      const targetRects = items.map((el) => el.getBoundingClientRect());
+      heroWordmark.targetWidths = targetRects.map((rect) => rect.width);
+      heroWordmark.targetCenterRel = targetRects.map((rect) => ((rect.left + rect.width / 2) - targetLineRect.left) / fontPx);
+      heroWordmark.targetTotal = targetLineRect.width / fontPx;
+      wordmark.style.fontStretch = prevStretch;
+      wordmark.style.letterSpacing = prevSpacing;
+      wordmark.style.fontWeight = prevWeight;
+      heroWordmark.total = lineRect.width / fontPx;
+      heroWordmark.fontPx = fontPx;
+      heroWordmark.ready = true;
+      return true;
+    };
     let heroWordmarkBottom = 0;
     let railW = 60;
     let vw = window.innerWidth;
 
     const readLabel = (source) => {
       const el = document.querySelector(source.selector);
-      const text = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+      const text = el ? (el.getAttribute('aria-label') || el.textContent.replace(/\s+/g, ' ').trim()) : '';
       return text || source.fallback;
     };
 
     const measureSectionLetters = () => {
       for (const item of sectionItems) {
+        if (item.id === 'hero') {
+          item.widths = [];
+          item.advances = [];
+          item.total = 0;
+          continue;
+        }
         const widths = item.letters.map((letter) => {
           letter.span.style.transform = 'none';
           letter.styleTransform = 'none';
@@ -279,6 +351,7 @@ export function initRulerRail() {
         for (const letter of item.letters) letter.span.remove();
         item.letters = [];
         item.anchor.setAttribute('aria-label', `Jump to ${text}`);
+        if (item.id === 'hero') continue;
         for (const char of text.toUpperCase()) {
           const span = document.createElement('span');
           span.className = 'ruler-section-letter';
@@ -306,13 +379,12 @@ export function initRulerRail() {
       const queueBottom = vh - QUEUE_PAD;
       const smallScale = SMALL_PX / HEADING_PX;
       const ridingScale = RIDING_PX / HEADING_PX;
-      const heroFlipStart = heroWordmarkBottom - navH - 24 - FLIP_ZONE;
 
       const states = sectionItems.map((item, i) => {
         const h = item.top - scrollY + drift;
         const flip =
           i === 0
-            ? clamp01((scrollY - heroFlipStart) / FLIP_ZONE)
+            ? 0
             : clamp01((flipLine + FLIP_ZONE - h) / FLIP_ZONE);
         const hoverTarget = item.hover ? 1 : 0;
         item.hoverP += (hoverTarget - item.hoverP) * (1 - Math.exp(-dt / HOVER_COLOR_TAU));
@@ -328,6 +400,14 @@ export function initRulerRail() {
         pending += 1 - st.detach;
       }
 
+      if (heroWordmark.ready && isHeroIntroDone()) {
+        const wordTopDoc = Math.min(...heroWordmark.baseDocY) - heroWordmark.fontPx * 0.5;
+        const heroStart = Math.max(0, wordTopDoc - navH - HERO_LEAD);
+        states[0].flip = clamp01((scrollY - heroStart) / HERO_ZONE);
+      } else {
+        states[0].flip = 0;
+      }
+
       let flippedCount = 0;
       let partialSum = 0;
       for (const st of states) {
@@ -336,9 +416,105 @@ export function initRulerRail() {
       }
       const partial = clamp01(partialSum);
 
+      const heroState = states[0];
+      const heroItem = heroState.item;
+      const heroWordmarkEl = document.querySelector('.hero-wordmark');
+      const heroItems = heroWordmark.ready && isHeroIntroDone() ? heroWordmark.els : [];
+      const heroFlip = heroState.flip;
+      const heroReadyNow = heroItems.length > 0;
+      const heroBlend = heroFlip >= 1 ? (flippedCount === 1 ? partial : 1) : 0;
+      const heroScaleRel = heroFlip >= 1 ? 1 - (1 - smallScale) * heroBlend : 1;
+      const heroYTarget = heroFlip >= 1 ? topY + CURRENT_GAP * (1 - heroBlend) : topY + CURRENT_GAP;
+      const heroAlpha = heroFlip >= 1 ? 1 - (1 - QUEUE_ALPHA) * heroBlend : 1;
+      const heroActive = heroReadyNow && (heroFlip > 0.001 || heroBlend > 0.001);
+
+      if (heroWordmarkEl) {
+        if (!heroActive) {
+          heroItems.forEach((el) => {
+            el.style.transform = '';
+            el.style.fontWeight = '';
+            el.style.fontStretch = '';
+            if (el.classList.contains('wm-letter')) el.style.width = '';
+            el.style.marginRight = '';
+            el.style.opacity = '';
+            el.style.color = '';
+          });
+          heroWordmarkEl.style.letterSpacing = '';
+          heroWordmarkEl.classList.remove('is-ruler-flight');
+          heroItem.anchor.style.display = 'none';
+        } else {
+          heroWordmarkEl.classList.add('is-ruler-flight');
+          heroItems.forEach((el) => {
+            if (el.classList.contains('wm-glyph')) el.style.marginRight = '0';
+          });
+          const n = heroItems.length;
+          const spread = 1 + (n - 1) * LETTER_STAGGER;
+          let minX = Infinity;
+          let minY = Infinity;
+          let maxX = -Infinity;
+          let maxY = -Infinity;
+          let maxAlpha = 0;
+          for (let i = 0; i < n; i += 1) {
+            const el = heroItems[i];
+            const bx = heroWordmark.baseX[i];
+            const by = heroWordmark.baseDocY[i] - scrollY;
+            const centerRel = heroWordmark.centerRel[i];
+            const width = heroWordmark.widths[i];
+            const targetX = rightEdge - (heroWordmark.total - heroWordmark.centerRel[i]) * HEADING_PX * heroScaleRel;
+            const targetY = heroYTarget;
+            const targetScale = heroScaleRel * HEADING_PX / heroWordmark.fontPx;
+            let x = targetX;
+            let y = targetY;
+            let scale = targetScale;
+            let localAlpha = heroAlpha;
+            if (heroFlip < 1) {
+              const order = n - 1 - i;
+              const local = clamp01(heroFlip * spread - order * LETTER_STAGGER);
+              const e = easeInOutCubic(local);
+              const midX = (bx + targetX) / 2 - LETTER_ARC;
+              const midY = (by + targetY) / 2;
+              const inv = 1 - e;
+              x = inv * inv * bx + 2 * inv * e * midX + e * e * targetX;
+              y = inv * inv * by + 2 * inv * e * midY + e * e * targetY;
+              scale = 1 + (targetScale - 1) * e;
+              localAlpha = 1;
+              const weight = Math.round(750 + (800 - 750) * e);
+              if (el.classList.contains('wm-letter')) {
+                el.style.fontWeight = String(weight);
+              }
+            } else if (el.classList.contains('wm-letter')) {
+              el.style.fontWeight = '800';
+            }
+            const dx = x - bx;
+            const dy = y - by;
+            el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(0deg) scale(${scale.toFixed(5)})`;
+            el.style.opacity = String(localAlpha.toFixed(3));
+            const halfW = (width * scale) / 2 + 2;
+            const halfH = (heroWordmark.fontPx * scale) / 2 + 2;
+            if (x - halfW < minX) minX = x - halfW;
+            if (x + halfW > maxX) maxX = x + halfW;
+            if (y - halfH < minY) minY = y - halfH;
+            if (y + halfH > maxY) maxY = y + halfH;
+            if (localAlpha > maxAlpha) maxAlpha = localAlpha;
+          }
+          if (maxAlpha > 0.05 && Number.isFinite(minX)) {
+            heroItem.anchor.style.display = 'block';
+            heroItem.anchor.style.transform = `translate3d(${(minX - 2).toFixed(2)}px, ${(minY - 2).toFixed(2)}px, 0)`;
+            heroItem.anchor.style.width = `${(maxX - minX + 4).toFixed(2)}px`;
+            heroItem.anchor.style.height = `${(maxY - minY + 4).toFixed(2)}px`;
+          } else {
+            heroItem.anchor.style.display = 'none';
+          }
+        }
+      }
+
       for (let i = 0; i < states.length; i += 1) {
         const st = states[i];
         const item = st.item;
+        if (i === 0) {
+          // Hero wordmark is driven by the actual hero letters below.
+          continue;
+        }
         const total = item.total;
         const letters = item.letters;
         const count = letters.length;
@@ -652,7 +828,7 @@ export function initRulerRail() {
           item.top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
         }
         const wordmark = document.querySelector('.hero-wordmark');
-        heroWordmarkBottom = wordmark ? wordmark.getBoundingClientRect().bottom + window.scrollY : 0;
+        if (wordmark) measureHeroWordmark();
         drawFull(performance.now());
       } else {
         drawStatic();
@@ -782,6 +958,9 @@ export function initRulerRail() {
       window.addEventListener('scroll', scheduleStaticUpdate, { passive: true });
     }
     window.addEventListener('resize', measure);
+    if (full) {
+      document.addEventListener('portfolio:wordmark-layout', measure);
+    }
 
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(document.body);
@@ -805,25 +984,32 @@ export function initRulerRail() {
       }
     }
 
-    if (full && window.gsap) {
+    if (full) {
       introDone = false;
-      introTween = window.gsap.fromTo(
-        ticks,
-        { scaleX: 0, opacity: 0 },
-        {
-          scaleX: 1,
-          opacity: (index, target) => (target.classList.contains('is-major') ? 0.8 : 0.4),
-          duration: INTRO_DURATION,
-          stagger: INTRO_STAGGER,
-          ease: 'power3.out',
-          delay: INTRO_DELAY,
-          onComplete: () => {
-            introTween = null;
-            introDone = true;
-            window.gsap.set(ticks, { clearProps: 'transform,opacity' });
-          }
+      const introStart = HERO_INTRO_TIMING.rulerAt;
+      const introDur = INTRO_DURATION;
+      const introStagger = INTRO_STAGGER;
+      const introEnd = introStart + introStagger * Math.max(0, ticks.length - 1) + introDur;
+      const clearTicks = () => {
+        for (const tick of ticks) {
+          tick.style.transform = '';
+          tick.style.opacity = '';
         }
-      );
+      };
+      unsubscribeIntro = subscribeHeroIntro((time) => {
+        if (introDone) return;
+        if (time >= introEnd) {
+          introDone = true;
+          clearTicks();
+          return;
+        }
+        for (let i = 0; i < ticks.length; i += 1) {
+          const p = clamp01((time - (introStart + i * introStagger)) / introDur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          ticks[i].style.transform = `scaleX(${ease.toFixed(3)})`;
+          ticks[i].style.opacity = String((tickAlphas[i] * ease).toFixed(3));
+        }
+      });
     }
 
     cleanup = () => {
@@ -832,9 +1018,13 @@ export function initRulerRail() {
       if (staticFrame) window.cancelAnimationFrame(staticFrame);
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', measure);
+      if (full) document.removeEventListener('portfolio:wordmark-layout', measure);
       if (!full) window.removeEventListener('scroll', scheduleStaticUpdate);
       resizeObserver.disconnect();
-      if (introTween) introTween.kill();
+      if (unsubscribeIntro) {
+        unsubscribeIntro();
+        unsubscribeIntro = null;
+      }
       if (sectionObserver) {
         sectionObserver.disconnect();
         sectionObserver = null;
